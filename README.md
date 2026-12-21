@@ -15,3 +15,7 @@ so your device may warn before the first install. Updates always ask first.
 
 Published by r053d31
 Coded by d3ltr0n
+
+© 2026 r053d31. All rights reserved.
+
+These apps are free for personal use. No copying, rebranding, redistributing, or selling.
