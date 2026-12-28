@@ -42,6 +42,7 @@ let detected=/Android/i.test(ua)?"android":/iPhone|iPad|iPod/i.test(ua)?"ios":/M
 let sel="all";
 const size=b=>!b?"":b<1024*1024?Math.round(b/1024)+" KB":(b/1048576).toFixed(b>20*1048576?0:1)+" MB";
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rich=s=>esc(s).replace(/&lt;(\/?)(strong|em|b|i)&gt;/g,"<$1$2>");
 const install={android:"Download the APK and tap it. Allow installs if asked — Play Protect may warn on a personal build.",
 mac:"Unzip, double-click the installer. macOS asks for the admin password and puts it in Applications. If blocked once: Settings → Privacy & Security → Open Anyway.",
 windows:"Unzip, double-click the installer. Per-user, no admin. SmartScreen may warn once — More info → Run anyway.",
@@ -64,7 +65,7 @@ function render(){bar();const q=document.getElementById("q").value.toLowerCase()
   ${others.length?`<div class="others">Also: ${others.map(b=>`<a href="${b.url}">${P[b.platform]} v${b.version}</a>`).join(" · ")}</div>`:""}
   <button class="more" onclick="document.getElementById('c-${a.id}').classList.toggle('open');this.textContent=document.getElementById('c-${a.id}').classList.contains('open')?'Hide details ▴':'Details ▾'">Details ▾</button>
   <div class="detail">
-   <ul>${a.features.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+   <ul>${a.features.map(f=>`<li>${rich(f)}</li>`).join("")}</ul>
    <h3>Downloads</h3><table><tr><th>Platform</th><th>Version</th><th>Size</th><th></th></tr>
    ${a.builds.map(b=>`<tr><td>${P[b.platform]}${b.kind?" · "+esc(b.kind):""}</td><td>v${b.version}</td><td>${size(b.sizeBytes)}</td><td><a href="${b.url}">Download</a></td></tr>${b.note?`<tr><td colspan="4" class="note">${esc(b.note)}</td></tr>`:""}`).join("")}</table>
    <h3>Install</h3>${a.builds.map(b=>`<p class="note"><b>${P[b.platform]}:</b> ${install[b.platform]}</p>`).join("")}
